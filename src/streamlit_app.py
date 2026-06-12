@@ -134,7 +134,7 @@ async def main() -> None:
 
         "[View the source code](https://github.com/JoshuaC215/agent-service-toolkit)"
         st.caption(
-            "Made with :material/favorite: by [Joshua](https://www.linkedin.com/in/joshua-k-carroll/) in Oakland"
+            "Made with :material/favorite: by [Amit](https://www.linkedin.com/in/amit-kumar-623593195/)"
         )
 
     # Draw existing messages
