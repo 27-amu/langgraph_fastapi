@@ -15,7 +15,6 @@ This project offers a template for you to easily build and run your own agents u
 
 ### [Try the app!](https://agent-service-toolkit.streamlit.app/)
 
-<a href="https://agent-service-toolkit.streamlit.app/"><img src="media/app_screenshot.png" width="600"></a>
 
 ### Quickstart
 
