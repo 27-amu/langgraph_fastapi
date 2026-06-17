@@ -192,6 +192,27 @@ def test_history(test_client, mock_agent) -> None:
     assert output.messages[1].content == ANSWER
 
 
+def test_history_uses_requested_agent(test_client, mock_agent) -> None:
+    mock_agent.get_state.return_value = StateSnapshot(
+        values={"messages": [HumanMessage(content="hi")]},
+        next=(),
+        config={},
+        metadata=None,
+        created_at=None,
+        parent_config=None,
+        tasks=(),
+    )
+
+    with patch("service.service.get_agent", return_value=mock_agent) as get_agent:
+        response = test_client.post(
+            "/history",
+            json={"thread_id": "7bcc7cc1-99d7-4b1d-bdb5-e6f90ed44de6", "agent_id": "custom-agent"},
+        )
+
+    assert response.status_code == 200
+    get_agent.assert_called_once_with("custom-agent")
+
+
 @pytest.mark.asyncio
 async def test_stream(test_client, mock_agent) -> None:
     """Test streaming tokens and messages."""

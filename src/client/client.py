@@ -324,14 +324,16 @@ class AgentClient:
     def get_history(
         self,
         thread_id: str,
+        agent_id: str | None = None,
     ) -> ChatHistory:
         """
         Get chat history.
 
         Args:
-            thread_id (str, optional): Thread ID for identifying a conversation
+            thread_id (str): Thread ID for identifying a conversation.
+            agent_id (str | None): Optional agent key to use for history lookup.
         """
-        request = ChatHistoryInput(thread_id=thread_id)
+        request = ChatHistoryInput(thread_id=thread_id, agent_id=agent_id or self.agent)
         try:
             response = httpx.post(
                 f"{self.base_url}/history",

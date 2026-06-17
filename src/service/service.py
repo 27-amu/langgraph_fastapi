@@ -328,8 +328,8 @@ def history(input: ChatHistoryInput) -> ChatHistory:
     """
     Get chat history.
     """
-    # TODO: Hard-coding DEFAULT_AGENT here is wonky
-    agent: CompiledStateGraph = get_agent(DEFAULT_AGENT)
+    agent_key = input.agent_id or DEFAULT_AGENT
+    agent: CompiledStateGraph = get_agent(agent_key)
     try:
         state_snapshot = agent.get_state(
             config=RunnableConfig(

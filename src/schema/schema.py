@@ -164,6 +164,11 @@ class ChatHistoryInput(BaseModel):
         description="Thread ID to persist and continue a multi-turn conversation.",
         examples=["847c6285-8fc9-4560-a83f-4e6285809254"],
     )
+    agent_id: str | None = Field(
+        description="Agent key to use when loading chat history.",
+        default=None,
+        examples=["research-assistant"],
+    )
 
 
 class ChatHistory(BaseModel):
